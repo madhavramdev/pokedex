@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "180071492320",
+    "project_id": "pokedex-33f33",
+    "storage_bucket": "pokedex-33f33.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:180071492320:android:51f8d5eba4dcf377fc3e85",
+        "android_client_info": {
+          "package_name": "com.bcit.pokedex"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "180071492320-ibljubun6t871vvkakfhf5rg706oa5jm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBVT2HAaamU3yjo8IYnFSupRoNnrX5mvo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "180071492320-ibljubun6t871vvkakfhf5rg706oa5jm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
