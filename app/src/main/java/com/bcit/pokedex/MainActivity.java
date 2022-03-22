@@ -20,10 +20,7 @@ public class MainActivity extends AppCompatActivity {
 
     public void onClickListner(View view){
 
-        String[] testPokemons = {"pikachu","bulbasaur","charmander","raichu","snorlax"};
         Intent intent = new Intent(this, Favorites.class);
-
-            intent.putExtra(KEY, testPokemons);
 
         startActivity(intent);
     }
@@ -39,4 +36,10 @@ public class MainActivity extends AppCompatActivity {
 
         return super.onOptionsItemSelected(item);
     }
+
+    public void startLogin(View view) {
+        Intent intent = new Intent(this, LoginActivity.class);
+        startActivity(intent);
+    }
+
 }

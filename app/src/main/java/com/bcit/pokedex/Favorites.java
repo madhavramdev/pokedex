@@ -18,12 +18,13 @@ public class Favorites extends AppCompatActivity {
         setContentView(R.layout.activity_faovurites);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        Intent intent = getIntent();
-        String[] songs = intent.getStringArrayExtra(MainActivity.KEY);
-        setUpSpinner(songs);
+        String[] testPokemons = {"pikachu","bulbasaur","charmander","raichu","snorlax"};
+//        String[] songs = intent.getStringArrayExtra(MainActivity.KEY);
+        setUpSpinner(testPokemons);
     }
 
     public void setUpSpinner(String[] data){
+
 
         Spinner spinner = findViewById(R.id.spinner_fav);
         ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, data);
