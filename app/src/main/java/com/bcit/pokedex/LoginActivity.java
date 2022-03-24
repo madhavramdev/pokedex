@@ -10,7 +10,6 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.firebase.ui.auth.AuthUI;
@@ -21,13 +20,11 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 public class LoginActivity extends AppCompatActivity {
 
-    private static final int MY_REQUEST_CODE = 123;
     List<AuthUI.IdpConfig> providers;
 
     @Override
@@ -37,8 +34,8 @@ public class LoginActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         providers = Arrays.asList(
-                new AuthUI.IdpConfig.EmailBuilder().build(),
-                new AuthUI.IdpConfig.PhoneBuilder().build()
+                new AuthUI.IdpConfig.EmailBuilder().build()
+//                new AuthUI.IdpConfig.PhoneBuilder().build()
 
         );
         showSignInOptions();
@@ -47,12 +44,7 @@ public class LoginActivity extends AppCompatActivity {
     private void showSignInOptions() {
          final ActivityResultLauncher<Intent> signInLauncher = registerForActivityResult(
                 new FirebaseAuthUIActivityResultContract(),
-                new ActivityResultCallback<FirebaseAuthUIAuthenticationResult>() {
-                    @Override
-                    public void onActivityResult(FirebaseAuthUIAuthenticationResult result) {
-                        onSignInResult(result);
-                    }
-                }
+                 this::onSignInResult
         );
         Intent signInIntent = AuthUI.getInstance()
                 .createSignInIntentBuilder()
@@ -70,7 +62,7 @@ public class LoginActivity extends AppCompatActivity {
             // Successfully signed in
             FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
             Toast.makeText(this, "Welcome! " + user.getDisplayName(), Toast.LENGTH_LONG).show();
-            startActivity(new Intent(this, MainActivity.class));
+            startActivity(new Intent(this, PokemonInfoActivity.class));
             // ...
         } else {
             Toast.makeText(this, "" + Objects.requireNonNull(response.getError()).getMessage(), Toast.LENGTH_LONG).show();
