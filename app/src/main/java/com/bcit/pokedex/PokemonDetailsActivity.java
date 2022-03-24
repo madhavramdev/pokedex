@@ -2,8 +2,13 @@ package com.bcit.pokedex;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.Checkable;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -62,4 +67,22 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         pokemonType.setText(pokemonTypeString);
         
     }
+
+    public void addFavourites(View view){
+        CheckBox fav = view.findViewById(R.id.checkBox_fav_details);
+
+        fav.setOnClickListener(new View.OnClickListener() {
+
+            @SuppressLint("ResourceAsColor")
+            @Override
+            public void onClick(View v) {
+                if (fav.isChecked())
+                    fav.setBackgroundColor(Color.parseColor("#f5e642"));
+                else
+                    fav.setBackgroundColor(android.R.color.background_light);
+            }
+
+        });
+    }
+
 }
