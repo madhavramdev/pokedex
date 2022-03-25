@@ -20,14 +20,15 @@
             android:ems="10"
             android:inputType="textPersonName"
             android:minHeight="48dp"
-            android:text="Name" />
+            android:text="@string/name"
+            android:textColor="#000000" />
 
         <ImageView
             android:id="@+id/imageView_main_pokemon_image"
             android:layout_width="match_parent"
             android:layout_height="264dp"
             android:onClick="goToPokemon"
-            tools:ignore="SpeakableTextPresentCheck" />
+            tools:ignore="SpeakableTextPresentCheck,ImageContrastCheck" />
 
         <Button
             android:id="@+id/button_main_search"
@@ -35,7 +36,7 @@
             android:layout_height="wrap_content"
             android:background="#090909"
             android:onClick="onClickButton"
-            android:text="Button"
+            android:text="@string/search"
             app:strokeColor="#090909" />
 
         <LinearLayout
@@ -70,10 +71,10 @@
         <Button
             android:id="@+id/button_info_game"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_weight="1"
             android:onClick="goToGame"
-            android:text="Whose That Pokemon!!" />
+            android:text="@string/whose" />
 
     </LinearLayout>
 

@@ -100,7 +100,6 @@ public class PokemonDetailsActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 if (fav.isChecked()) {
-                    fav.setBackgroundColor(Color.parseColor("#f5e642"));
                     System.out.println("Button checked");
                     loadFavouritesToDb(favourites);
                 } else

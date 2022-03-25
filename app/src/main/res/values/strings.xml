@@ -18,4 +18,7 @@
     <string name="loginsign">Login / Sign up</string>
     <string name="guess">Name</string>
     <string name="numberguess">3</string>
+    <string name="name">Name</string>
+    <string name="search">Search</string>
+    <string name="whose">Who\'s That Pokemon!!</string>
 </resources>
