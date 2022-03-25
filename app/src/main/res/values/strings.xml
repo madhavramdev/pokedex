@@ -3,4 +3,8 @@
     <string name="login">Log in</string>
     <string name="signup">Login/Sign up</string>
     <string name="welcome_text">Welcome to Pokedex. One Stop to become a pokemon master</string>
+    <string name="pokemonname">Name</string>
+    <string name="pokeheightweight">Height/Weight</string>
+    <string name="poketype">Type</string>
+    <string name="pokedesc">Description</string>
 </resources>

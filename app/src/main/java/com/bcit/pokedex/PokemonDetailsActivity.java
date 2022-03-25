@@ -1,8 +1,11 @@
 package com.bcit.pokedex;
 
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -14,7 +17,11 @@ public class PokemonDetailsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pokemon_details);
+        ActionBar actionBar;
+        actionBar = getSupportActionBar();
+        ColorDrawable colorDrawable = new ColorDrawable(Color.parseColor("#000000"));
 
+        actionBar.setBackgroundDrawable(colorDrawable);
         Intent intent = getIntent();
         Bundle bundle = intent.getExtras();
         Pokemon.Root pokemon = (Pokemon.Root) bundle.getSerializable("POKEMON");

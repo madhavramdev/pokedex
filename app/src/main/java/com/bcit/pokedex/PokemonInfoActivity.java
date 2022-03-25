@@ -1,7 +1,10 @@
 package com.bcit.pokedex;
 
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.content.Intent;
 import android.view.View;
@@ -19,6 +22,11 @@ public class PokemonInfoActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ActionBar actionBar;
+        actionBar = getSupportActionBar();
+        ColorDrawable colorDrawable = new ColorDrawable(Color.parseColor("#000000"));
+
+        actionBar.setBackgroundDrawable(colorDrawable);
         setContentView(R.layout.activity_pokemon_info);
         EditText pokemonSearch = findViewById(R.id.editText_pokemon_search);
         ImageView pokemonImage = findViewById(R.id.imageView_main_pokemon_image);
