@@ -26,8 +26,8 @@
 
   <ImageView
       android:id="@+id/imageView_game_image"
-      android:layout_width="0dp"
-      android:layout_height="0dp"
+      android:layout_width="209dp"
+      android:layout_height="220dp"
       android:layout_marginStart="122dp"
       android:layout_marginTop="130dp"
       android:layout_marginEnd="62dp"
@@ -69,8 +69,8 @@
 
   <ImageView
       android:id="@+id/imageView_game"
-      android:layout_width="0dp"
-      android:layout_height="0dp"
+      android:layout_width="297dp"
+      android:layout_height="157dp"
       android:layout_marginStart="18dp"
       android:layout_marginEnd="18dp"
       android:layout_marginBottom="96dp"

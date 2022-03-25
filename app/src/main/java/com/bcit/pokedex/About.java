@@ -19,9 +19,9 @@ public class About extends AppCompatActivity {
         setContentView(R.layout.activity_about);
 
         TeamMember[] members = {
-                new TeamMember("Steven", R.drawable.pokeball, "Squirrel"),
-                new TeamMember("Madhav", R.drawable.madhavavatar, "Snail"),
-                new TeamMember("Neeraj", R.drawable.pokeball, "Squid"),
+                new TeamMember("Steven", R.drawable.steveavatar, ""),
+                new TeamMember("Madhav", R.drawable.madhavavatar, ""),
+                new TeamMember("Neeraj", R.drawable.neerajavatar, ""),
         };
 
         ViewPager2 viewPager2 = findViewById(R.id.viewPager_about);
