@@ -18,6 +18,15 @@
         android:text="@string/pokemonname"
         android:textColor="#212121" />
 
+    <CheckBox
+        android:id="@+id/checkBox_fav_details"
+        style="?android:attr/starStyle"
+        android:layout_width="135dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Favourites"
+        android:textSize="20sp" />
+
     <ImageView
         android:id="@+id/imageView_pokemonInfo_image"
         android:layout_width="match_parent"

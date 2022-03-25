@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -26,7 +28,7 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         Bundle bundle = intent.getExtras();
         Pokemon.Root pokemon = (Pokemon.Root) bundle.getSerializable("POKEMON");
 
-        PokemonModel PokemonModel = new PokemonModel(2,pokemon.name);
+        PokemonModel PokemonModel = new PokemonModel(2, pokemon.name);
         PokemonPresenter PokemonPresenter = new PokemonPresenter(PokemonModel);
         PokemonDetails.Root pokemonDetail = PokemonPresenter.getDataFromModel2();
 
@@ -37,7 +39,7 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         TextView pokemonType = findViewById(R.id.textView_pokemon_type);
 
         pokemonName.setText(pokemon.name);
-        String weightAndHeight = "Weight: " + pokemon.weight/10 + "kg" +"    " + "Height: " + pokemon.height*10 + "cm";
+        String weightAndHeight = "Weight: " + pokemon.weight / 10 + "kg" + "    " + "Height: " + pokemon.height * 10 + "cm";
         pokemonBMI.setText(weightAndHeight);
 
         Picasso.get().load(pokemon.sprites.other.officialArtwork.front_default).into(pokemonImage);
@@ -47,13 +49,13 @@ public class PokemonDetailsActivity extends AppCompatActivity {
 
         for (int k = 0; k < pokemonDetail.flavor_text_entries.size(); k++) {
             if (pokemonDetail.flavor_text_entries.get(k).language.name.equals("en") && descriptionCounter < 3) {
-                description += pokemonDetail.flavor_text_entries.get(k).flavor_text +"\n";
+                description += pokemonDetail.flavor_text_entries.get(k).flavor_text + "\n";
                 descriptionCounter++;
             }
 
         }
 
-        description = description.replace("\n"," ");
+        description = description.replace("\n", " ");
 
         pokemonDescription.setText(description);
 
@@ -61,12 +63,31 @@ public class PokemonDetailsActivity extends AppCompatActivity {
 
         for (int i = 0; i < pokemon.types.size(); i++) {
             pokemonTypeString = pokemonTypeString + pokemon.types.get(i).type.name;
-            if(!(i == pokemon.types.size()-1)) {
+            if (!(i == pokemon.types.size() - 1)) {
                 pokemonTypeString = pokemonTypeString + ", ";
             }
         }
 
         pokemonType.setText(pokemonTypeString);
-        
+
+        addFavourites();
+
+    }
+
+    public void addFavourites() {
+        CheckBox fav = findViewById(R.id.checkBox_fav_details);
+
+        fav.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                if (fav.isChecked()) {
+                    fav.setBackgroundColor(Color.parseColor("#f5e642"));
+                    System.out.println("Button checked");
+                } else
+                    System.out.println("Button unchecked");
+            }
+
+        });
     }
 }
