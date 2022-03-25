@@ -14,4 +14,8 @@
     <string name="Madhav">Madhav</string>
     <string name="Neeraj">Neeraj</string>
     <string name="ABout">About Us!</string>
+    <string name="Enter">Enter</string>
+    <string name="loginsign">Login / Sign up</string>
+    <string name="guess">Name</string>
+    <string name="numberguess">3</string>
 </resources>

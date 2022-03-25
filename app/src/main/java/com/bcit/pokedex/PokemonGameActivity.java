@@ -53,26 +53,23 @@ public class PokemonGameActivity extends AppCompatActivity {
     public void makeGuess(View view) {
         System.out.println("test");
         EditText editText = findViewById(R.id.editText_game_guess);
-        TextView prompt = findViewById(R.id.textView_game_prompt);
+        ImageView prompt = findViewById(R.id.imageView_game);
         TextView tries = findViewById(R.id.textView_game_tries);
         String userGuess = editText.getText().toString().toLowerCase();
         ImageView imageView = findViewById(R.id.imageView_game_image);
 
         if (userGuess.equals(currentPokemon.name)) {
-            prompt.setText("YOU WIN");
+            prompt.setImageResource(R.drawable.youwin);
             Picasso.get().load(currentPokemon.sprites.other.officialArtwork.front_default).into(imageView);
         } else {
             numberTries -= 1;
-            prompt.setText("Try Again");
             tries.setText(""+numberTries);
         }
 
         if(numberTries == 0) {
-            prompt.setText("You lose =(");
+            prompt.setImageResource(R.drawable.oops);
             Picasso.get().load(currentPokemon.sprites.other.officialArtwork.front_default);
         }
-
-
     }
 
     @Override

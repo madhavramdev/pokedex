@@ -9,59 +9,74 @@
 
   <EditText
       android:id="@+id/editText_game_guess"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="104dp"
+      android:layout_width="255dp"
+      android:layout_height="41dp"
+      android:layout_marginStart="76dp"
+      android:layout_marginEnd="76dp"
+      android:layout_marginBottom="23dp"
       android:ems="10"
       android:inputType="textPersonName"
       android:minHeight="48dp"
-      android:text="Name"
+      android:text="@string/guess"
       android:textColor="#000000"
+      app:layout_constraintBottom_toTopOf="@+id/button_game_guess"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toBottomOf="@+id/imageView_game_image" />
 
   <ImageView
       android:id="@+id/imageView_game_image"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="42dp"
-      android:layout_marginEnd="22dp"
+      android:layout_width="0dp"
+      android:layout_height="0dp"
+      android:layout_marginStart="122dp"
+      android:layout_marginTop="130dp"
+      android:layout_marginEnd="62dp"
+      android:layout_marginBottom="20dp"
+      app:layout_constraintBottom_toTopOf="@+id/editText_game_guess"
       app:layout_constraintEnd_toStartOf="@+id/textView_game_tries"
-      app:layout_constraintTop_toBottomOf="@+id/textView_game_tries"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
       tools:ignore="ImageContrastCheck"
       tools:srcCompat="@tools:sample/avatars" />
 
   <TextView
       android:id="@+id/textView_game_tries"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="61dp"
-      android:layout_marginEnd="65dp"
-      android:text="TextView"
+      android:layout_width="53dp"
+      android:layout_height="80dp"
+      android:layout_marginTop="106dp"
+      android:layout_marginEnd="18dp"
+      android:layout_marginBottom="335dp"
+      android:fontFamily="@font/pokemonsolid"
+      android:text="@string/numberguess"
       android:textColor="#000000"
+      android:textSize="24sp"
+      app:layout_constraintBottom_toTopOf="@+id/imageView_game"
       app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toEndOf="@+id/imageView_game_image"
       app:layout_constraintTop_toTopOf="parent" />
-
-  <TextView
-      android:id="@+id/textView_game_prompt"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginStart="13dp"
-      android:layout_marginTop="43dp"
-      android:text="TextView"
-      android:textColor="#000000"
-      app:layout_constraintStart_toStartOf="@+id/button_game_guess"
-      app:layout_constraintTop_toBottomOf="@+id/button_game_guess" />
 
   <Button
       android:id="@+id/button_game_guess"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_marginTop="22dp"
+      android:layout_marginBottom="77dp"
       android:onClick="makeGuess"
-      android:text="Button"
+      android:text="@string/Enter"
+      app:layout_constraintBottom_toTopOf="@+id/imageView_game"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toBottomOf="@+id/editText_game_guess" />
+
+  <ImageView
+      android:id="@+id/imageView_game"
+      android:layout_width="0dp"
+      android:layout_height="0dp"
+      android:layout_marginStart="18dp"
+      android:layout_marginEnd="18dp"
+      android:layout_marginBottom="96dp"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@+id/button_game_guess" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
