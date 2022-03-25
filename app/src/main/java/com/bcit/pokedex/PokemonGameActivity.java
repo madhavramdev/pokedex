@@ -9,11 +9,14 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.squareup.picasso.Picasso;
+
+import java.util.Random;
 
 import jp.wasabeef.picasso.transformations.ColorFilterTransformation;
 
@@ -31,6 +34,15 @@ public class PokemonGameActivity extends AppCompatActivity {
         Pokemon.Root pokemon = createPokemonObject(randomPokemonNumber);
         currentPokemon = pokemon;
         startGame(currentPokemon);
+        Random rand = new Random();
+        Button buttonRefresh = findViewById(R.id.button_game_refresh);
+        buttonRefresh.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                currentPokemon = createPokemonObject(rand.nextInt(898));
+                startGame(currentPokemon);
+            }
+        });
 
     }
 
@@ -44,6 +56,9 @@ public class PokemonGameActivity extends AppCompatActivity {
     public void startGame(Pokemon.Root pokemon) {
         numberTries = 3;
         ImageView imageView = findViewById(R.id.imageView_game_image);
+        ImageView prompt = findViewById(R.id.imageView_game);
+        int i = 0;
+        prompt.setImageResource(i);
         TextView tries = findViewById(R.id.textView_game_tries);
         tries.setText("3");
         Picasso.get().load(pokemon.sprites.other.officialArtwork.front_default)
