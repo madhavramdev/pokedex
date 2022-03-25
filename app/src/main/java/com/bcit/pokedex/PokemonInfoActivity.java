@@ -10,8 +10,9 @@ import android.content.Intent;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
-
 import com.squareup.picasso.Picasso;
+
+import java.util.Random;
 
 public class PokemonInfoActivity extends AppCompatActivity {
 
@@ -176,7 +177,14 @@ public class PokemonInfoActivity extends AppCompatActivity {
         bundle.putSerializable("POKEMON", pokemonMain);
         intent.putExtras(bundle);
         startActivity(intent);
+    }
 
+    public void goToGame(View view) {
+        Random r = new Random();
+        int randomNumber = r.nextInt(898) +1;
+        Intent intent = new Intent(this, PokemonGameActivity.class);
+        intent.putExtra("Random Pokemon Number", randomNumber);
+        startActivity(intent);
 
     }
 }
