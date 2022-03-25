@@ -7,4 +7,10 @@
     <string name="pokeheightweight">Height/Weight</string>
     <string name="poketype">Type</string>
     <string name="pokedesc">Description</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="view_pager_fun">View Pager Fun!!!</string>
+    <string name="steve">Steve</string>
+    <string name="Madhav">Madhav</string>
+    <string name="Neeraj">Neeraj</string>
 </resources>
