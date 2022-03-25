@@ -18,7 +18,7 @@ public class About extends AppCompatActivity {
 
         TeamMember[] members = {
                 new TeamMember("Steven", R.drawable.pokeball, "Squirrel"),
-                new TeamMember("Madhav", R.drawable.pokeball, "Snail"),
+                new TeamMember("Madhav", R.drawable.madhavavatar, "Snail"),
                 new TeamMember("Neeraj", R.drawable.pokeball, "Squid"),
         };
 

@@ -14,7 +14,7 @@
         android:layout_width="wrap_content"
         android:layout_height="59dp"
         android:layout_gravity="center"
-        android:text="@string/view_pager_fun"
+        android:text="@string/ABout"
         android:textColor="#3E2723"
         android:textSize="34sp" />
 
@@ -22,7 +22,8 @@
         android:id="@+id/tabLayout_about"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFEB3B">
+        android:background="#000000"
+        app:tabTextColor="#FBF9F9">
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"

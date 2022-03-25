@@ -53,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void startLogin(View view) {
-        Intent intent = new Intent(this, PokemonInfoActivity.class);
+        Intent intent = new Intent(this, About.class);
         startActivity(intent);
     }
 
