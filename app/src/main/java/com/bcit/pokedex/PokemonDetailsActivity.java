@@ -1,22 +1,35 @@
 package com.bcit.pokedex;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.squareup.picasso.Picasso;
-public class PokemonDetailsActivity extends AppCompatActivity {
 
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
+import com.squareup.picasso.Picasso;
+import java.util.HashMap;
+import java.util.Map;
+
+public class PokemonDetailsActivity extends AppCompatActivity {
+    FirebaseFirestore db = FirebaseFirestore.getInstance();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pokemon_details);
         ActionBar actionBar;
@@ -52,14 +65,12 @@ public class PokemonDetailsActivity extends AppCompatActivity {
                 description += pokemonDetail.flavor_text_entries.get(k).flavor_text + "\n";
                 descriptionCounter++;
             }
-
         }
-
         description = description.replace("\n", " ");
 
         pokemonDescription.setText(description);
 
-        String pokemonTypeString = "Type: ";
+        String pokemonTypeString = "";
 
         for (int i = 0; i < pokemon.types.size(); i++) {
             pokemonTypeString = pokemonTypeString + pokemon.types.get(i).type.name;
@@ -70,11 +81,16 @@ public class PokemonDetailsActivity extends AppCompatActivity {
 
         pokemonType.setText(pokemonTypeString);
 
-        addFavourites();
+        HashMap<String, String> favourites = new HashMap<>();
+        favourites.put("pokemon name", pokemon.name);
+        favourites.put("type", pokemonTypeString);
+        favourites.put("image",pokemon.sprites.other.officialArtwork.front_default);
+
+        addFavourites(favourites);
 
     }
 
-    public void addFavourites() {
+    public void addFavourites(Map<String,String> favourites) {
         CheckBox fav = findViewById(R.id.checkBox_fav_details);
 
         fav.setOnClickListener(new View.OnClickListener() {
@@ -84,10 +100,31 @@ public class PokemonDetailsActivity extends AppCompatActivity {
                 if (fav.isChecked()) {
                     fav.setBackgroundColor(Color.parseColor("#f5e642"));
                     System.out.println("Button checked");
+                    loadFavouritesToDb(favourites);
                 } else
                     System.out.println("Button unchecked");
             }
 
         });
+    }
+
+    public void loadFavouritesToDb(Map<String,String> favourites){
+         SharedPreferences userDocId = getSharedPreferences(LoginActivity.USER_KEY, Context.MODE_PRIVATE);
+         String userDocID = userDocId.getString("userDocId","");
+
+        db.collection("users").document(userDocID)
+                .set(favourites, SetOptions.merge())
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d("Debug", "DocumentSnapshot successfully written!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w("Debug", "Error writing document", e);
+                    }
+                });
     }
 }
