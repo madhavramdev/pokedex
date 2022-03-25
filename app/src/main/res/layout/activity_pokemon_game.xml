@@ -14,7 +14,9 @@
       android:layout_marginTop="104dp"
       android:ems="10"
       android:inputType="textPersonName"
+      android:minHeight="48dp"
       android:text="Name"
+      android:textColor="#000000"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toBottomOf="@+id/imageView_game_image" />
@@ -27,6 +29,7 @@
       android:layout_marginEnd="22dp"
       app:layout_constraintEnd_toStartOf="@+id/textView_game_tries"
       app:layout_constraintTop_toBottomOf="@+id/textView_game_tries"
+      tools:ignore="ImageContrastCheck"
       tools:srcCompat="@tools:sample/avatars" />
 
   <TextView
@@ -36,6 +39,7 @@
       android:layout_marginTop="61dp"
       android:layout_marginEnd="65dp"
       android:text="TextView"
+      android:textColor="#000000"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintTop_toTopOf="parent" />
 
@@ -46,6 +50,7 @@
       android:layout_marginStart="13dp"
       android:layout_marginTop="43dp"
       android:text="TextView"
+      android:textColor="#000000"
       app:layout_constraintStart_toStartOf="@+id/button_game_guess"
       app:layout_constraintTop_toBottomOf="@+id/button_game_guess" />
 
