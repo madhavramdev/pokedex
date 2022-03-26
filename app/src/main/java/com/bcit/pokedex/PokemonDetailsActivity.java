@@ -89,7 +89,7 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         HashMap<String, String> favourites = new HashMap<>();
         favourites.put("pokemon name", pokemon.name);
         favourites.put("type", pokemonTypeString);
-        favourites.put("image", pokemon.sprites.other.officialArtwork.front_default);
+        favourites.put("image", pokemon.sprites.front_default);
 
         addFavourites(favourites);
 

@@ -9,39 +9,45 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="608dp"
+        android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/editText_pokemon_search"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:inputType="textPersonName"
-            android:minHeight="48dp"
-            android:text="@string/name"
-            android:textColor="#000000" />
-
-        <ImageView
-            android:id="@+id/imageView_main_pokemon_image"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="264dp"
-            android:onClick="goToPokemon"
-            tools:ignore="SpeakableTextPresentCheck,ImageContrastCheck" />
+            android:layout_height="match_parent"
+            android:layout_marginTop="25dp"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/button_main_search"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="#090909"
-            android:onClick="onClickButton"
-            android:text="@string/search"
-            app:strokeColor="#090909" />
+            <EditText
+                android:id="@+id/editText_pokemon_search"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="10dp"
+                android:ems="10"
+                android:inputType="textPersonName"
+                android:minHeight="48dp"
+                android:text="@string/name"
+                android:textAlignment="center"
+                android:textColor="#000000" />
+
+            <Button
+                android:id="@+id/button_main_search"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="20dp"
+                android:layout_weight="1"
+                android:onClick="onClickButton"
+                android:text="Search" />
+
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="340dp"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -49,20 +55,25 @@
                 android:id="@+id/imageButton_main_previous"
                 android:layout_width="84dp"
                 android:layout_height="116dp"
+                android:layout_gravity="bottom"
+                android:backgroundTint="#ec1d23"
                 android:onClick="onClickPrevious"
                 tools:ignore="SpeakableTextPresentCheck" />
 
-            <ImageButton
-                android:id="@+id/imageButton_main_current"
-                android:layout_width="92dp"
-                android:layout_height="117dp"
-                android:backgroundTint="@color/white"
-                tools:ignore="SpeakableTextPresentCheck,SpeakableTextPresentCheck" />
+            <ImageView
+                android:id="@+id/imageView_main_pokemon_image"
+                android:layout_width="236dp"
+                android:layout_height="264dp"
+                android:onClick="goToPokemon"
+                android:scaleType="centerCrop"
+                tools:ignore="SpeakableTextPresentCheck,ImageContrastCheck" />
 
             <ImageButton
                 android:id="@+id/imageButton_main_after"
                 android:layout_width="77dp"
                 android:layout_height="116dp"
+                android:layout_gravity="bottom"
+                android:backgroundTint="#ec1d23"
                 android:onClick="onClickNext"
                 tools:ignore="SpeakableTextPresentCheck" />
 
@@ -70,20 +81,12 @@
 
         <Button
             android:id="@+id/button_info_game"
-            android:layout_width="235dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:layout_weight="1"
             android:onClick="goToGame"
             android:text="@string/whose" />
-
-        <Button
-            android:id="@+id/button2"
-            android:layout_width="157dp"
-            android:layout_height="16dp"
-            android:layout_weight="1"
-            android:gravity="end"
-            android:onClick="GoToFav"
-            android:text="Button" />
 
     </LinearLayout>
 
