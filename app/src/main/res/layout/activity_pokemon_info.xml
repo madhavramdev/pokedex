@@ -88,6 +88,13 @@
             android:onClick="goToGame"
             android:text="@string/whose" />
 
+        <Button
+            android:id="@+id/button_info_fav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="GoToFav"
+            android:text="Button" />
+
     </LinearLayout>
 
 </LinearLayout>
