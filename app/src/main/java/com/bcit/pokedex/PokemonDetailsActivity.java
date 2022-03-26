@@ -21,14 +21,17 @@ import android.widget.TextView;
 
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
 import com.squareup.picasso.Picasso;
+
 import java.util.HashMap;
 import java.util.Map;
 
 public class PokemonDetailsActivity extends AppCompatActivity {
     FirebaseFirestore db = FirebaseFirestore.getInstance();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -86,13 +89,13 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         HashMap<String, String> favourites = new HashMap<>();
         favourites.put("pokemon name", pokemon.name);
         favourites.put("type", pokemonTypeString);
-        favourites.put("image",pokemon.sprites.other.officialArtwork.front_default);
+        favourites.put("image", pokemon.sprites.other.officialArtwork.front_default);
 
         addFavourites(favourites);
 
     }
 
-    public void addFavourites(Map<String,String> favourites) {
+    public void addFavourites(Map<String, String> favourites) {
         CheckBox fav = findViewById(R.id.checkBox_fav_details);
 
         fav.setOnClickListener(new View.OnClickListener() {
@@ -109,29 +112,30 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         });
     }
 
-    public void loadFavouritesToDb(Map<String,String> favourites){
-         SharedPreferences userDocId = getSharedPreferences(LoginActivity.USER_KEY, Context.MODE_PRIVATE);
-         String userDocID = userDocId.getString("userDocId","");
+    public void loadFavouritesToDb(Map<String, String> favourites) {
+        SharedPreferences userDocId = getSharedPreferences(LoginActivity.USER_KEY, Context.MODE_PRIVATE);
+        String userDocID = userDocId.getString("userDocId", "");
 
         db.collection("users").document(userDocID)
-                .set(favourites, SetOptions.merge())
-                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                .collection("favourites")
+                .add(favourites)
+                .addOnSuccessListener(new OnSuccessListener<DocumentReference>() {
                     @Override
-                    public void onSuccess(Void aVoid) {
-                        Log.d("Debug", "DocumentSnapshot successfully written!");
+                    public void onSuccess(DocumentReference documentReference) {
+                        Log.d("Debug", "Doc added with id: " + documentReference.getId());
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
-                        Log.w("Debug", "Error writing document", e);
+                        Log.w("Debug", "Error adding document", e);
                     }
                 });
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu,menu);
+        getMenuInflater().inflate(R.menu.menu, menu);
         return super.onCreateOptionsMenu(menu);
     }
 

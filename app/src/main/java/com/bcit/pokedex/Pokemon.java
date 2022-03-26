@@ -259,7 +259,6 @@ Root root = om.readValue(myJsonString, Root.class); */
     }
 
     public class GenerationVi implements Serializable{
-//        @JsonProperty("omegaruby-alphasapphire")
         public OmegarubyAlphasapphire omegarubyAlphasapphire;
 //        @JsonProperty("x-y")
         public XY xY;
