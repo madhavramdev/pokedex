@@ -1,88 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#ec1d23"
+    android:orientation="vertical"
     tools:context=".PokemonGameActivity">
+
+  <TextView
+      android:id="@+id/textView_game_reveal"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:textAlignment="center"
+      android:textSize="25dp"
+      android:textStyle="bold" />
+
+  <TextView
+      android:id="@+id/textView_game_tries"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="right"
+      android:fontFamily="@font/pokemonsolid"
+      android:text="@string/numberguess"
+      android:textAlignment="center"
+      android:textColor="#000000"
+      android:textSize="20sp" />
+
+  <ImageView
+      android:id="@+id/imageView_game_imagePokemon"
+      android:layout_width="match_parent"
+      android:layout_height="183dp" />
 
   <EditText
       android:id="@+id/editText_game_guess"
-      android:layout_width="292dp"
-      android:layout_height="48dp"
-      android:layout_marginBottom="23dp"
+      android:layout_width="293dp"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center_horizontal"
+      android:layout_marginBottom="25dp"
       android:ems="10"
       android:inputType="textPersonName"
       android:minHeight="48dp"
       android:text="@string/guess"
-      android:textColor="#000000"
-      app:layout_constraintBottom_toTopOf="@+id/button_game_guess"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@+id/imageView_game_image" />
+      android:textAlignment="center"
+      android:textColor="#000000" />
 
-  <ImageView
-      android:id="@+id/imageView_game_image"
-      android:layout_width="233dp"
-      android:layout_height="188dp"
-      android:layout_marginStart="96dp"
-      android:layout_marginEnd="62dp"
-      android:layout_marginBottom="20dp"
-      app:layout_constraintBottom_toTopOf="@+id/editText_game_guess"
-      app:layout_constraintEnd_toStartOf="@+id/textView_game_tries"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@+id/button_game_refresh"
-      tools:ignore="ImageContrastCheck"
-      tools:srcCompat="@tools:sample/avatars" />
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal">
 
-  <TextView
-      android:id="@+id/textView_game_tries"
-      android:layout_width="59dp"
-      android:layout_height="76dp"
-      android:layout_marginTop="105dp"
-      android:fontFamily="@font/pokemonsolid"
-      android:text="@string/numberguess"
-      android:textColor="#000000"
-      android:textSize="24sp"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toEndOf="@+id/imageView_game_image"
-      app:layout_constraintTop_toTopOf="parent" />
+    <Button
+        android:id="@+id/button_game_guess"
+        android:layout_width="150dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginLeft="50dp"
+        android:layout_marginRight="20dp"
+        android:onClick="makeGuess"
+        android:text="@string/Enter" />
 
-  <Button
-      android:id="@+id/button_game_guess"
-      android:layout_width="129dp"
-      android:layout_height="51dp"
-      android:layout_marginBottom="77dp"
-      android:onClick="makeGuess"
-      android:text="@string/Enter"
-      app:layout_constraintBottom_toTopOf="@+id/imageView_game"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@+id/editText_game_guess" />
+    <Button
+        android:id="@+id/button_game_refresh"
+        android:layout_width="114dp"
+        android:layout_height="match_parent"
+        android:text="@string/refersh" />
+  </LinearLayout>
 
   <ImageView
       android:id="@+id/imageView_game"
-      android:layout_width="351dp"
-      android:layout_height="149dp"
-      android:layout_marginStart="57dp"
-      android:layout_marginEnd="57dp"
-      android:layout_marginBottom="55dp"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@+id/button_game_guess" />
-
-  <Button
-      android:id="@+id/button_game_refresh"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_marginStart="22dp"
-      android:layout_marginTop="22dp"
-      android:layout_marginBottom="20dp"
-      android:text="@string/refersh"
-      app:layout_constraintBottom_toTopOf="@+id/imageView_game_image"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent" />
+      android:layout_gravity="center_horizontal"
+      android:adjustViewBounds="true"
+      android:scaleType="center" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

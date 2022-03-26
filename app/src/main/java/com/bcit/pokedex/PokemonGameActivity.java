@@ -23,6 +23,7 @@ import jp.wasabeef.picasso.transformations.ColorFilterTransformation;
 public class PokemonGameActivity extends AppCompatActivity {
     Pokemon.Root currentPokemon;
     int numberTries;
+    Random rand = new Random();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -30,19 +31,20 @@ public class PokemonGameActivity extends AppCompatActivity {
 
         Intent intent = getIntent();
         int randomPokemonNumber = intent.getIntExtra("Random Pokemon Number",0);
-        System.out.println(randomPokemonNumber);
+        EditText nameGuess = findViewById(R.id.editText_game_guess);
         Pokemon.Root pokemon = createPokemonObject(randomPokemonNumber);
         currentPokemon = pokemon;
         startGame(currentPokemon);
-        Random rand = new Random();
         Button buttonRefresh = findViewById(R.id.button_game_refresh);
         buttonRefresh.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 currentPokemon = createPokemonObject(rand.nextInt(898));
+                nameGuess.setText("");
                 startGame(currentPokemon);
             }
         });
+
 
     }
 
@@ -55,35 +57,49 @@ public class PokemonGameActivity extends AppCompatActivity {
 
     public void startGame(Pokemon.Root pokemon) {
         numberTries = 3;
-        ImageView imageView = findViewById(R.id.imageView_game_image);
+        TextView nameReveal = findViewById(R.id.textView_game_reveal);
+        nameReveal.setText("Who's that Pokemon?");
+        ImageView imageView = findViewById(R.id.imageView_game_imagePokemon);
         ImageView prompt = findViewById(R.id.imageView_game);
         int i = 0;
         prompt.setImageResource(i);
         TextView tries = findViewById(R.id.textView_game_tries);
-        tries.setText("3");
+        tries.setText("Tries: " + numberTries );
+        Button buttonGuess = (Button)findViewById(R.id.button_game_guess);
+        buttonGuess.setEnabled(true);
         Picasso.get().load(pokemon.sprites.other.officialArtwork.front_default)
                 .transform(new ColorFilterTransformation(Color.parseColor("#000000"))).into(imageView);
     }
 
     public void makeGuess(View view) {
-        System.out.println("test");
+
         EditText editText = findViewById(R.id.editText_game_guess);
         ImageView prompt = findViewById(R.id.imageView_game);
         TextView tries = findViewById(R.id.textView_game_tries);
         String userGuess = editText.getText().toString().toLowerCase();
-        ImageView imageView = findViewById(R.id.imageView_game_image);
+        ImageView imageView = findViewById(R.id.imageView_game_imagePokemon);
+        TextView nameReveal = findViewById(R.id.textView_game_reveal);
+        Button buttonGuess = (Button)findViewById(R.id.button_game_guess);
+        nameReveal.setText("Who's that Pokemon?");
 
         if (userGuess.equals(currentPokemon.name)) {
             prompt.setImageResource(R.drawable.youwin);
             Picasso.get().load(currentPokemon.sprites.other.officialArtwork.front_default).into(imageView);
+            nameReveal.setText("It's" +" "+ currentPokemon.name.toUpperCase());
+
         } else {
             numberTries -= 1;
-            tries.setText(""+numberTries);
+            tries.setText("Tries: "+numberTries);
         }
 
         if(numberTries == 0) {
             prompt.setImageResource(R.drawable.oops);
-            Picasso.get().load(currentPokemon.sprites.other.officialArtwork.front_default);
+            Picasso.get().load(currentPokemon.sprites.other.officialArtwork.front_default).into(imageView);
+            nameReveal.setText("It's" +" "+ currentPokemon.name.toUpperCase());
+            tries.setText("Play Again!");
+            buttonGuess.setEnabled(false);
+
+
         }
     }
 
