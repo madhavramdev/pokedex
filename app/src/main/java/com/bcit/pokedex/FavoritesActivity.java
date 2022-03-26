@@ -5,7 +5,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -23,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FavoritesActivity extends AppCompatActivity {
-    FirebaseFirestore db;
+    FirebaseFirestore db = FirebaseFirestore.getInstance();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,8 +50,11 @@ public class FavoritesActivity extends AppCompatActivity {
 
     void GetPokemon() {
         List<String> pokemon = new ArrayList<String>();
-
-        db.collection("users").document().collection("favourites")
+        List<String> imagePoke = new ArrayList<String>();
+        List<String> typePoke = new ArrayList<String>();
+        SharedPreferences userDocId = getSharedPreferences(LoginActivity.USER_KEY, Context.MODE_PRIVATE);
+        String userDocID = userDocId.getString("userDocId", "");
+        db.collection("users").document(userDocID).collection("favourites")
                 .get()
                 .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
@@ -60,13 +65,21 @@ public class FavoritesActivity extends AppCompatActivity {
                                 pokemon.add(
                                         document.getData().get("pokemon name").toString()
                                         );
+                                imagePoke.add(
+                                        document.getData().get("image").toString()
+                                );
+                                typePoke.add(
+                                        document.getData().get("type").toString()
+                                );
                             }
                         } else {
                             Log.w("Debug", "Error getting documents.", task.getException());
                         }
-                        String[] peeps = pokemon.toArray(new String[pokemon.size()]);
+                        String[] name = pokemon.toArray(new String[pokemon.size()]);
+                        String[] image = imagePoke.toArray(new String[imagePoke.size()]);
+                        String[] type = typePoke.toArray(new String[typePoke.size()]);
                         RecyclerView recyclerView = findViewById(R.id.recylerView_fav);
-                        FavRecylerAdapter favRecylerAdapter = new FavRecylerAdapter(peeps);
+                        FavRecylerAdapter favRecylerAdapter = new FavRecylerAdapter(name, image, type);
                         recyclerView.setAdapter(favRecylerAdapter);
                         recyclerView.setLayoutManager(new LinearLayoutManager(getBaseContext()));
                     }

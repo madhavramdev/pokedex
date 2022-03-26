@@ -1,17 +1,23 @@
 package com.bcit.pokedex;
 
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.squareup.picasso.Picasso;
+
 
 public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.ViewHolder> {
 
-    private String[] localDataSet;
+    private String[] dataName;
+    private String[] dataImage;
+    private String[] dataType;
 
     /**
      * Provide a reference to the type of views that you are using
@@ -20,12 +26,14 @@ public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.Vi
     public static class ViewHolder extends RecyclerView.ViewHolder {
         private final TextView textView;
         private final ImageView imageView;
+        private final LinearLayout linearLayout;
 
         public ViewHolder(View view) {
             super(view);
 
-            textView = view.findViewById(R.id.textView_fav_layout); //error here should be expected, this is a template
-            imageView = view.findViewById(R.id.imageView_fav_layout); //error here should be expected, this is a template
+            textView = view.findViewById(R.id.textView_fav_layout);
+            imageView = view.findViewById(R.id.imageView_fav_layout);
+            linearLayout = view.findViewById(R.id.linearLayout_fav);
         }
 
         public TextView getTextView() {
@@ -34,13 +42,17 @@ public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.Vi
         public ImageView getImageView() {
             return imageView;
         }
+        public LinearLayout getLayoutView() {
+            return linearLayout;
+        }
     }
 
-    public FavRecylerAdapter(String[] dataSet) {
-        localDataSet = dataSet;
+    public FavRecylerAdapter(String[] dataName, String[] dataImage, String[] dataType) {
+        this.dataName = dataName;
+        this.dataImage = dataImage;
+        this.dataType = dataType;
     }
 
-    // Create new views (invoked by the layout manager)
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int viewType) {
         // Create a new view, which defines the UI of the list item
@@ -53,13 +65,15 @@ public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.Vi
     @Override
     public void onBindViewHolder(ViewHolder viewHolder, final int position) {
 
-        viewHolder.getTextView().setText(localDataSet[position]);
-//        viewHolder.getImageView().setImageResource(localDataSet[position]);
+        viewHolder.getTextView().setText(dataName[position]);
+        Picasso.get().load(dataImage[position]).into(viewHolder.getImageView());
+        if(dataType[position].compareTo("electric") == 0) {
+            viewHolder.getLayoutView().setBackgroundColor(Color.parseColor("#FFFF00"));
+        }
     }
 
-    // Return the size of your dataset (invoked by the layout manager)
     @Override
     public int getItemCount() {
-        return localDataSet.length;
+        return dataName.length;
     }
 }

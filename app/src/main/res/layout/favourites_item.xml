@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/linearLayout_fav"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="10dp"
@@ -10,8 +11,8 @@
 
     <ImageView
         android:id="@+id/imageView_fav_layout"
-        android:layout_width="150dp"
-        android:layout_height="299dp"
+        android:layout_width="201dp"
+        android:layout_height="218dp"
         android:layout_weight="1"
         tools:ignore="ImageContrastCheck"
         tools:srcCompat="@drawable/madhavavatar" />
@@ -23,5 +24,6 @@
         android:layout_weight="1"
         android:gravity="clip_vertical|center_horizontal"
         android:text="@string/nameprev"
-        android:textColor="#FDFAFA" />
+        android:textColor="#FDFAFA"
+        android:textSize="24sp" />
 </LinearLayout>
