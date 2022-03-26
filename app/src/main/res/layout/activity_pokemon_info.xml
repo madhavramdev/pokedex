@@ -9,7 +9,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="608dp"
         android:gravity="center_horizontal"
         android:orientation="vertical">
 
@@ -70,11 +70,20 @@
 
         <Button
             android:id="@+id/button_info_game"
-            android:layout_width="wrap_content"
-            android:layout_height="0dp"
+            android:layout_width="235dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:onClick="goToGame"
             android:text="@string/whose" />
+
+        <Button
+            android:id="@+id/button2"
+            android:layout_width="157dp"
+            android:layout_height="16dp"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:onClick="GoToFav"
+            android:text="Button" />
 
     </LinearLayout>
 
