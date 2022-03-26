@@ -15,6 +15,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import com.squareup.picasso.Picasso;
 
+import java.util.Locale;
 import java.util.Random;
 
 public class PokemonInfoActivity extends AppCompatActivity {
@@ -34,7 +35,6 @@ public class PokemonInfoActivity extends AppCompatActivity {
         setContentView(R.layout.activity_pokemon_info);
         EditText pokemonSearch = findViewById(R.id.editText_pokemon_search);
         ImageView pokemonImage = findViewById(R.id.imageView_main_pokemon_image);
-        ImageView pokemonSprite = findViewById(R.id.imageButton_main_current);
         ImageView pokemonSpriteNext = findViewById(R.id.imageButton_main_after);
         ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_main_previous);
 
@@ -52,7 +52,6 @@ public class PokemonInfoActivity extends AppCompatActivity {
         urlSpritePrevious = urlSpritePrevious.replace(""+idClass, ""+(idClass-1));
 
         Picasso.get().load(pokemon.sprites.other.officialArtwork.front_default).into(pokemonImage);
-        Picasso.get().load(pokemon.sprites.front_default).fit().centerCrop().into(pokemonSprite);
         Picasso.get().load(urlSpriteNext).fit().centerCrop().into(pokemonSpriteNext);
         Picasso.get().load(urlSpritePrevious).fit().centerCrop().into(pokemonSpritePrevious);
 
@@ -65,8 +64,6 @@ public class PokemonInfoActivity extends AppCompatActivity {
     public void onClickButton(View view) {
         EditText pokemonSearch = findViewById(R.id.editText_pokemon_search);
         ImageView pokemonImage = findViewById(R.id.imageView_main_pokemon_image);
-        ImageView pokemonSprite = findViewById(R.id.imageButton_main_current);
-        ImageView pokemonSpriteNext = findViewById(R.id.imageButton_main_after);
         ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_main_previous);
 
         String pokemonToFind = pokemonSearch.getText().toString();
@@ -92,11 +89,9 @@ public class PokemonInfoActivity extends AppCompatActivity {
         }
 
         Picasso.get().load(pokemon.sprites.other.officialArtwork.front_default).into(pokemonImage);
-        Picasso.get().load(pokemon.sprites.front_default).fit().centerCrop().into(pokemonSprite);
-        Picasso.get().load(urlSpriteNext).fit().centerCrop().into(pokemonSpriteNext);
         Picasso.get().load(urlSpritePrevious).fit().centerCrop().into(pokemonSpritePrevious);
 
-        pokemonSearch.setText(pokemon.name);
+        pokemonSearch.setText(pokemon.name.toUpperCase());
         pokemonMain = pokemon;
 
     }
@@ -110,7 +105,6 @@ public class PokemonInfoActivity extends AppCompatActivity {
 
         EditText pokemonSearch = findViewById(R.id.editText_pokemon_search);
         ImageView pokemonImage = findViewById(R.id.imageView_main_pokemon_image);
-        ImageView pokemonSprite = findViewById(R.id.imageButton_main_current);
         ImageView pokemonSpriteNext = findViewById(R.id.imageButton_main_after);
         ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_main_previous);
 
@@ -129,11 +123,10 @@ public class PokemonInfoActivity extends AppCompatActivity {
         }
 
         Picasso.get().load(pokemon.sprites.other.officialArtwork.front_default).into(pokemonImage);
-        Picasso.get().load(pokemon.sprites.front_default).fit().centerCrop().into(pokemonSprite);
         Picasso.get().load(urlSpriteNext).fit().centerCrop().into(pokemonSpriteNext);
         Picasso.get().load(urlSpritePrevious).fit().centerCrop().into(pokemonSpritePrevious);
 
-        pokemonSearch.setText(pokemon.name);
+        pokemonSearch.setText(pokemon.name.toUpperCase());
         pokemonMain = pokemon;
     }
 
@@ -147,7 +140,6 @@ public class PokemonInfoActivity extends AppCompatActivity {
 
         EditText pokemonSearch = findViewById(R.id.editText_pokemon_search);
         ImageView pokemonImage = findViewById(R.id.imageView_main_pokemon_image);
-        ImageView pokemonSprite = findViewById(R.id.imageButton_main_current);
         ImageView pokemonSpriteNext = findViewById(R.id.imageButton_main_after);
         ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_main_previous);
 
@@ -166,11 +158,10 @@ public class PokemonInfoActivity extends AppCompatActivity {
         }
 
         Picasso.get().load(pokemon.sprites.other.officialArtwork.front_default).into(pokemonImage);
-        Picasso.get().load(pokemon.sprites.front_default).fit().centerCrop().into(pokemonSprite);
         Picasso.get().load(urlSpriteNext).fit().centerCrop().into(pokemonSpriteNext);
         Picasso.get().load(urlSpritePrevious).fit().centerCrop().into(pokemonSpritePrevious);
 
-        pokemonSearch.setText(pokemon.name);
+        pokemonSearch.setText(pokemon.name.toUpperCase());
         pokemonMain = pokemon;
     }
 
