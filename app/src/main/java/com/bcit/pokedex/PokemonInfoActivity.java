@@ -15,7 +15,6 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import com.squareup.picasso.Picasso;
 
-import java.util.Locale;
 import java.util.Random;
 
 public class PokemonInfoActivity extends AppCompatActivity {
@@ -33,12 +32,12 @@ public class PokemonInfoActivity extends AppCompatActivity {
 
         actionBar.setBackgroundDrawable(colorDrawable);
         setContentView(R.layout.activity_pokemon_info);
-        EditText pokemonSearch = findViewById(R.id.editText_pokemon_search);
-        ImageView pokemonImage = findViewById(R.id.imageView_main_pokemon_image);
-        ImageView pokemonSpriteNext = findViewById(R.id.imageButton_main_after);
-        ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_main_previous);
+        ImageView pokemonImage = findViewById(R.id.imageView_pokemon_info_main_picture);
+        ImageView pokemonSpriteNext = findViewById(R.id.imageButton_pokemon_info_sprite_next);
+        ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_pokemon_info_sprite_previous);
+        ImageView masterball = findViewById(R.id.imageView_pokemon_info_master_ball);
 
-
+        //Default is pikachu when getting the data and model
         PokemonModel PokemonModel = new PokemonModel("25");
         PokemonPresenter PokemonPresenter = new PokemonPresenter(PokemonModel);
         Pokemon.Root pokemon = PokemonPresenter.getDataFromModel1();
@@ -48,23 +47,25 @@ public class PokemonInfoActivity extends AppCompatActivity {
         String urlSpriteNext = pokemon.sprites.front_default;
         String urlSpritePrevious = pokemon.sprites.front_default;
 
+        //Displays the images and spirtes
         urlSpriteNext = urlSpriteNext.replace(""+idClass, ""+(idClass+1));
         urlSpritePrevious = urlSpritePrevious.replace(""+idClass, ""+(idClass-1));
-
         Picasso.get().load(pokemon.sprites.other.officialArtwork.front_default).into(pokemonImage);
         Picasso.get().load(urlSpriteNext).fit().centerCrop().into(pokemonSpriteNext);
         Picasso.get().load(urlSpritePrevious).fit().centerCrop().into(pokemonSpritePrevious);
+        Picasso.get().load(R.drawable.masterball).into(masterball);
 
-        pokemonSearch.setText("Type pokemon name/number");
+
+        //To keep track of which pokemon is being displayed
         pokemonMain = pokemon;
-        System.out.println(pokemonMain.name);
 
     }
 
+    //When we search for pokemon, the api needs to be called and updated to display new pokemons
     public void onClickButton(View view) {
-        EditText pokemonSearch = findViewById(R.id.editText_pokemon_search);
-        ImageView pokemonImage = findViewById(R.id.imageView_main_pokemon_image);
-        ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_main_previous);
+        EditText pokemonSearch = findViewById(R.id.editText_pokemon_info_search);
+        ImageView pokemonImage = findViewById(R.id.imageView_pokemon_info_main_picture);
+        ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_pokemon_info_sprite_previous);
 
         String pokemonToFind = pokemonSearch.getText().toString();
 
@@ -90,8 +91,9 @@ public class PokemonInfoActivity extends AppCompatActivity {
 
         Picasso.get().load(pokemon.sprites.other.officialArtwork.front_default).into(pokemonImage);
         Picasso.get().load(urlSpritePrevious).fit().centerCrop().into(pokemonSpritePrevious);
-
         pokemonSearch.setText(pokemon.name.toUpperCase());
+
+
         pokemonMain = pokemon;
 
     }
@@ -103,10 +105,10 @@ public class PokemonInfoActivity extends AppCompatActivity {
             idClass += 1;
         String pokemonToFind = ""+(idClass);
 
-        EditText pokemonSearch = findViewById(R.id.editText_pokemon_search);
-        ImageView pokemonImage = findViewById(R.id.imageView_main_pokemon_image);
-        ImageView pokemonSpriteNext = findViewById(R.id.imageButton_main_after);
-        ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_main_previous);
+        EditText pokemonSearch = findViewById(R.id.editText_pokemon_info_search);
+        ImageView pokemonImage = findViewById(R.id.imageView_pokemon_info_main_picture);
+        ImageView pokemonSpriteNext = findViewById(R.id.imageButton_pokemon_info_sprite_next);
+        ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_pokemon_info_sprite_previous);
 
         PokemonModel PokemonModel = new PokemonModel(pokemonToFind);
         PokemonPresenter PokemonPresenter = new PokemonPresenter(PokemonModel);
@@ -138,10 +140,10 @@ public class PokemonInfoActivity extends AppCompatActivity {
             idClass -= 1;
         String pokemonToFind = ""+(idClass);
 
-        EditText pokemonSearch = findViewById(R.id.editText_pokemon_search);
-        ImageView pokemonImage = findViewById(R.id.imageView_main_pokemon_image);
-        ImageView pokemonSpriteNext = findViewById(R.id.imageButton_main_after);
-        ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_main_previous);
+        EditText pokemonSearch = findViewById(R.id.editText_pokemon_info_search);
+        ImageView pokemonImage = findViewById(R.id.imageView_pokemon_info_main_picture);
+        ImageView pokemonSpriteNext = findViewById(R.id.imageButton_pokemon_info_sprite_next);
+        ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_pokemon_info_sprite_previous);
 
         PokemonModel PokemonModel = new PokemonModel(pokemonToFind);
         PokemonPresenter PokemonPresenter = new PokemonPresenter(PokemonModel);

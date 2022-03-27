@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#ec1d23"
+    android:onClick="goToGame"
     tools:context=".PokemonInfoActivity">
 
     <LinearLayout
@@ -20,21 +21,21 @@
             android:orientation="horizontal">
 
             <EditText
-                android:id="@+id/editText_pokemon_search"
+                android:id="@+id/editText_pokemon_info_search"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="left"
                 android:layout_marginLeft="20dp"
                 android:layout_marginRight="10dp"
                 android:ems="10"
+                android:hint="Number or Name"
                 android:inputType="textPersonName"
                 android:minHeight="48dp"
-                android:text="@string/name"
                 android:textAlignment="center"
                 android:textColor="#000000" />
 
             <Button
-                android:id="@+id/button_main_search"
+                android:id="@+id/button_pokemon_info_search"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="10dp"
@@ -52,7 +53,7 @@
             android:orientation="horizontal">
 
             <ImageButton
-                android:id="@+id/imageButton_main_previous"
+                android:id="@+id/imageButton_pokemon_info_sprite_previous"
                 android:layout_width="84dp"
                 android:layout_height="116dp"
                 android:layout_gravity="bottom"
@@ -61,7 +62,7 @@
                 tools:ignore="SpeakableTextPresentCheck" />
 
             <ImageView
-                android:id="@+id/imageView_main_pokemon_image"
+                android:id="@+id/imageView_pokemon_info_main_picture"
                 android:layout_width="236dp"
                 android:layout_height="264dp"
                 android:onClick="goToPokemon"
@@ -69,7 +70,7 @@
                 tools:ignore="SpeakableTextPresentCheck,ImageContrastCheck" />
 
             <ImageButton
-                android:id="@+id/imageButton_main_after"
+                android:id="@+id/imageButton_pokemon_info_sprite_next"
                 android:layout_width="77dp"
                 android:layout_height="116dp"
                 android:layout_gravity="bottom"
@@ -79,14 +80,22 @@
 
         </LinearLayout>
 
+        <ImageView
+            android:id="@+id/imageView_pokemon_info_master_ball"
+            android:layout_width="209dp"
+            android:layout_height="173dp"
+            android:layout_weight="1"
+            android:contextClickable="true"
+            android:onClick="goToGame"
+            tools:srcCompat="@drawable/masterball" />
+
         <Button
-            android:id="@+id/button_info_game"
+            android:id="@+id/button_pokemon_info_goToGame"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
             android:layout_weight="1"
             android:onClick="goToGame"
-            android:text="@string/whose" />
+            android:text="Click Pokeball To Play Whose That Pokemon" />
 
     </LinearLayout>
 
