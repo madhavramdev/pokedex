@@ -22,4 +22,5 @@
     <string name="search">Search</string>
     <string name="whose">Who\'s That Pokemon!!</string>
     <string name="refersh">Next Pokemon</string>
+    <string name="nameprev">Name</string>
 </resources>

@@ -184,6 +184,12 @@ public class PokemonInfoActivity extends AppCompatActivity {
 
     }
 
+    public void GoToFav(View view){
+
+        Intent intent = new Intent(this, FavoritesActivity.class);
+
+        startActivity(intent);
+    }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu,menu);

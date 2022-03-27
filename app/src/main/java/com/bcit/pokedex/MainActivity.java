@@ -33,13 +33,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    public void onClickListner(View view){
-
-        Intent intent = new Intent(this, Favorites.class);
-
-        startActivity(intent);
-    }
-
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu,menu);
