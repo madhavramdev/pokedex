@@ -59,11 +59,13 @@
         android:layout_height="match_parent"
         android:layout_marginRight="25dp"
         android:onClick="makeGuess"
+        android:background="@drawable/buttonshape"
         android:text="@string/Enter" />
 
     <Button
         android:id="@+id/button_game_refresh"
         android:layout_width="150dp"
+        android:background="@drawable/buttonshape"
         android:layout_height="match_parent"
         android:layout_marginLeft="25dp"
         android:text="@string/refersh" />

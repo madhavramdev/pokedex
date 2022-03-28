@@ -32,21 +32,10 @@ public class FavoritesActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_faovurites);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
-        String[] testPokemons = {"pikachu", "bulbasaur", "charmander", "raichu", "snorlax"};
-//        String[] songs = intent.getStringArrayExtra(MainActivity.KEY);
-        setUpSpinner(testPokemons);
         GetPokemon();
     }
 
-    public void setUpSpinner(String[] data) {
 
-
-        Spinner spinner = findViewById(R.id.spinner_fav);
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, data);
-        arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(arrayAdapter);
-    }
 
     void GetPokemon() {
         List<String> pokemon = new ArrayList<String>();

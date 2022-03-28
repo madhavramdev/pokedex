@@ -73,6 +73,7 @@ public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.Vi
         Picasso.get().load(dataImage[position]).into(viewHolder.getImageView());
         if(dataType[position].compareTo("electric") == 0) {
             viewHolder.getLayoutView().setBackgroundColor(Color.parseColor("#FFFF00"));
+//            viewHolder.getLayoutView().(Color.parseColor("#FFFF00"));
         }
         if(dataType[position].compareTo("fire") == 0) {
             viewHolder.getLayoutView().setBackgroundColor(Color.parseColor("#fa020b"));

@@ -143,7 +143,7 @@ public class PokemonDetailsActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        Intent intent = new Intent(this, About.class);
+        Intent intent = new Intent(this, FavoritesActivity.class);
         startActivity(intent);
         return super.onOptionsItemSelected(item);
     }
