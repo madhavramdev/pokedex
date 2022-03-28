@@ -102,7 +102,6 @@ public class PokemonGameActivity extends AppCompatActivity {
 
         }
     }
-
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu,menu);
@@ -122,7 +121,17 @@ public class PokemonGameActivity extends AppCompatActivity {
                 Intent intent = new Intent(this, FavoritesActivity.class);
                 startActivity(intent);
         }
-
         return super.onOptionsItemSelected(item);
     }
+
+    public void goToPokemon (View view) {
+
+        Intent intent = new Intent(this, PokemonDetailsActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putSerializable("POKEMON", currentPokemon);
+        intent.putExtras(bundle);
+        startActivity(intent);
+    }
+
+
 }
