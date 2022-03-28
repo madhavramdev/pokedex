@@ -23,7 +23,6 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.SetOptions;
 import com.squareup.picasso.Picasso;
 
 import java.util.HashMap;
@@ -40,8 +39,9 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         ActionBar actionBar;
         actionBar = getSupportActionBar();
         ColorDrawable colorDrawable = new ColorDrawable(Color.parseColor("#000000"));
-
         actionBar.setBackgroundDrawable(colorDrawable);
+
+        //Get the pokemon that we clicked
         Intent intent = getIntent();
         Bundle bundle = intent.getExtras();
         Pokemon.Root pokemon = (Pokemon.Root) bundle.getSerializable("POKEMON");
@@ -50,13 +50,13 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         PokemonPresenter PokemonPresenter = new PokemonPresenter(PokemonModel);
         PokemonDetails.Root pokemonDetail = PokemonPresenter.getDataFromModel2();
 
-        TextView pokemonName = findViewById(R.id.textView_pokemon_name);
-        TextView pokemonBMI = findViewById(R.id.textView_pokemon_height_weight);
-        TextView pokemonDescription = findViewById(R.id.textView_pokemon_description);
-        ImageView pokemonImage = findViewById(R.id.imageView_pokemonInfo_image);
-        TextView pokemonType = findViewById(R.id.textView_pokemon_type);
+        TextView pokemonName = findViewById(R.id.textView_pokemon_details_name);
+        TextView pokemonBMI = findViewById(R.id.textView_pokemon_details_bmi);
+        TextView pokemonDescription = findViewById(R.id.textView_pokemon_details_description);
+        ImageView pokemonImage = findViewById(R.id.imageView_pokemon_details_image);
+        TextView pokemonType = findViewById(R.id.textView_pokemon_details_type);
 
-        pokemonName.setText(pokemon.name);
+        pokemonName.setText(pokemon.name.toUpperCase());
         String weightAndHeight = "Weight: " + pokemon.weight / 10 + "kg" + "    " + "Height: " + pokemon.height * 10 + "cm";
         pokemonBMI.setText(weightAndHeight);
 
@@ -84,6 +84,8 @@ public class PokemonDetailsActivity extends AppCompatActivity {
             }
         }
 
+        pokemonTypeString = "Type: " + pokemonTypeString;
+
         pokemonType.setText(pokemonTypeString);
 
         HashMap<String, String> favourites = new HashMap<>();
@@ -96,7 +98,7 @@ public class PokemonDetailsActivity extends AppCompatActivity {
     }
 
     public void addFavourites(Map<String, String> favourites) {
-        CheckBox fav = findViewById(R.id.checkBox_fav_details);
+        CheckBox fav = findViewById(R.id.checkBox_pokemon_details_favorites);
 
         fav.setOnClickListener(new View.OnClickListener() {
 
