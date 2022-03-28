@@ -9,17 +9,22 @@
     tools:context=".PokemonDetailsActivity">
 
     <TextView
-        android:id="@+id/textView_pokemon_name"
-        android:layout_width="wrap_content"
+        android:id="@+id/textView_pokemon_details_name"
+        android:layout_width="225dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="39dp"
         android:layout_marginBottom="25dp"
+        android:fontFamily="@font/pokemonsolid"
+        android:letterSpacing="0.2"
         android:text="@string/pokemonname"
-        android:textColor="#212121" />
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:textSize="30dp"
+        android:textStyle="bold" />
 
     <CheckBox
-        android:id="@+id/checkBox_fav_details"
+        android:id="@+id/checkBox_pokemon_details_favorites"
         style="?android:attr/starStyle"
         android:layout_width="135dp"
         android:layout_height="wrap_content"
@@ -28,34 +33,36 @@
         android:textSize="20sp" />
 
     <ImageView
-        android:id="@+id/imageView_pokemonInfo_image"
+        android:id="@+id/imageView_pokemon_details_image"
         android:layout_width="match_parent"
         android:layout_height="264dp"
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="33dp" />
 
     <TextView
-        android:id="@+id/textView_pokemon_type"
+        android:id="@+id/textView_pokemon_details_type"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/poketype"
-        android:textColor="#212121" />
+        android:textColor="@color/white" />
 
     <TextView
-        android:id="@+id/textView_pokemon_height_weight"
+        android:id="@+id/textView_pokemon_details_bmi"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="35dp"
         android:text="@string/pokeheightweight"
-        android:textColor="#212121" />
+        android:textColor="@color/white"
+        android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/textView_pokemon_description"
+        android:id="@+id/textView_pokemon_details_description"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:text="@string/pokedesc"
-        android:textColor="#212121" />
+        android:textColor="@color/white"
+        android:textStyle="italic" />
 
 </LinearLayout>
