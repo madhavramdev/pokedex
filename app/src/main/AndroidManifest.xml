@@ -13,6 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Pokedex">
         <activity
+            android:name=".EasterEgg"
+            android:exported="false" />
+        <activity
             android:name=".About"
             android:exported="false" />
         <activity

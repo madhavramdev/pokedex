@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ec1d23"
+    android:orientation="vertical"
+    tools:context=".EasterEgg">
+
+    <TextView
+        android:id="@+id/textView_easter"
+        android:layout_width="400dp"
+        android:layout_height="158dp"
+        android:layout_gravity="center_horizontal"
+        android:fontFamily="@font/pokefont"
+        android:gravity="center_horizontal|center_vertical"
+        android:letterSpacing="0.2"
+        android:text="@string/easter"
+        android:textColor="#FFFFFF"
+        android:textSize="34sp" />
+
+    <ImageView
+        android:id="@+id/imageView_easter"
+        android:layout_width="408dp"
+        android:layout_height="510dp"
+        app:srcCompat="@drawable/spongebob" />
+</LinearLayout>
