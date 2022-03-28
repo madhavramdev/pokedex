@@ -192,8 +192,18 @@ public class PokemonInfoActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        Intent intent = new Intent(this, FavoritesActivity.class);
-        startActivity(intent);
+
+        switch (item.getItemId())
+        {
+            case android.R.id.home:
+                finish();
+                break;
+
+            case R.id.menu_pokeball:
+                Intent intent = new Intent(this, FavoritesActivity.class);
+                startActivity(intent);
+        }
+
         return super.onOptionsItemSelected(item);
     }
 }
