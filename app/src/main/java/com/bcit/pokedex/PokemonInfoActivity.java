@@ -15,6 +15,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import com.squareup.picasso.Picasso;
 
+import java.util.Locale;
 import java.util.Random;
 
 public class PokemonInfoActivity extends AppCompatActivity {
@@ -67,7 +68,14 @@ public class PokemonInfoActivity extends AppCompatActivity {
         ImageView pokemonImage = findViewById(R.id.imageView_pokemon_info_main_picture);
         ImageView pokemonSpritePrevious = findViewById(R.id.imageButton_pokemon_info_sprite_previous);
 
-        String pokemonToFind = pokemonSearch.getText().toString();
+        String pokemonToFind = pokemonSearch.getText().toString().toLowerCase();
+
+
+        if(pokemonToFind.equals("charles")) {
+            Intent intent = new Intent(this, EasterEgg.class);
+            startActivity(intent);
+            return;
+        }
 
         PokemonModel PokemonModel = new PokemonModel(pokemonToFind);
         PokemonPresenter PokemonPresenter = new PokemonPresenter(PokemonModel);
