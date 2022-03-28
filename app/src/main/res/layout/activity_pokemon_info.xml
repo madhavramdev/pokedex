@@ -97,13 +97,6 @@
             android:onClick="goToGame"
             android:text="Click Pokeball To Play Whose That Pokemon" />
 
-        <Button
-            android:id="@+id/button_info_fav"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:onClick="GoToFav"
-            android:text="Button" />
-
     </LinearLayout>
 
 </LinearLayout>

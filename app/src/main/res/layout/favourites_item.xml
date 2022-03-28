@@ -4,26 +4,43 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/linearLayout_fav"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_margin="10dp"
-    android:background="#050505"
+    android:layout_height="120dp"
+    android:layout_margin="15dp"
+    android:background="#FFFFFF"
     android:gravity="bottom">
 
     <ImageView
         android:id="@+id/imageView_fav_layout"
-        android:layout_width="201dp"
-        android:layout_height="218dp"
+        android:layout_width="205dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
         tools:ignore="ImageContrastCheck"
         tools:srcCompat="@drawable/madhavavatar" />
 
-    <TextView
-        android:id="@+id/textView_fav_layout"
+    <LinearLayout
         android:layout_width="wrap_content"
-        android:layout_height="160dp"
+        android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:gravity="clip_vertical|center_horizontal"
-        android:text="@string/nameprev"
-        android:textColor="#FDFAFA"
-        android:textSize="24sp" />
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/textView_fav_name"
+            android:layout_width="180dp"
+            android:layout_height="87dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal|center_vertical"
+            android:text="@string/nameprev"
+            android:textColor="#050505"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/textView_fav_type"
+            android:layout_width="181dp"
+            android:layout_height="69dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal|center_vertical"
+            android:text="TextView"
+            android:textColor="#070707" />
+    </LinearLayout>
+
 </LinearLayout>

@@ -25,20 +25,23 @@ public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.Vi
      */
     public static class ViewHolder extends RecyclerView.ViewHolder {
         private final TextView textView;
+        private final TextView textViewType;
         private final ImageView imageView;
         private final LinearLayout linearLayout;
 
         public ViewHolder(View view) {
             super(view);
 
-            textView = view.findViewById(R.id.textView_fav_layout);
+            textView = view.findViewById(R.id.textView_fav_name);
             imageView = view.findViewById(R.id.imageView_fav_layout);
             linearLayout = view.findViewById(R.id.linearLayout_fav);
+            textViewType = view.findViewById(R.id.textView_fav_type);
         }
 
         public TextView getTextView() {
             return textView;
         }
+        public TextView getTextViewType() { return textViewType; }
         public ImageView getImageView() {
             return imageView;
         }
@@ -66,9 +69,19 @@ public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.Vi
     public void onBindViewHolder(ViewHolder viewHolder, final int position) {
 
         viewHolder.getTextView().setText(dataName[position]);
+        viewHolder.getTextViewType().setText(dataType[position]);
         Picasso.get().load(dataImage[position]).into(viewHolder.getImageView());
         if(dataType[position].compareTo("electric") == 0) {
             viewHolder.getLayoutView().setBackgroundColor(Color.parseColor("#FFFF00"));
+        }
+        if(dataType[position].compareTo("fire") == 0) {
+            viewHolder.getLayoutView().setBackgroundColor(Color.parseColor("#fa020b"));
+        }
+        if(dataType[position].compareTo("poison") == 0) {
+            viewHolder.getLayoutView().setBackgroundColor(Color.parseColor("#02fa1f"));
+        }
+        if(dataType[position].compareTo("earth") == 0) {
+            viewHolder.getLayoutView().setBackgroundColor(Color.parseColor("#874903"));
         }
     }
 
