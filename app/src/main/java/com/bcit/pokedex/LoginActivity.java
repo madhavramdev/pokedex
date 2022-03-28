@@ -70,12 +70,17 @@ public class LoginActivity extends AppCompatActivity {
             // Successfully signed in
             FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
-            HashMap<String, String> users = new HashMap<>();
-            users.put("name", user.getDisplayName());
-            users.put("email", user.getEmail());
+            assert user != null;
             Toast.makeText(this, "Welcome! " + user.getDisplayName(), Toast.LENGTH_LONG).show();
             startActivity(new Intent(this, PokemonInfoActivity.class));
-            addUserToDb(users);
+
+            if(result.getIdpResponse().isNewUser()) {
+                HashMap<String, String> users = new HashMap<>();
+                users.put("name", user.getDisplayName());
+                users.put("email", user.getEmail());
+                addUserToDb(users);
+            }
+
 
             // ...
         } else {
