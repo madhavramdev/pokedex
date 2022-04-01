@@ -32,12 +32,9 @@ public class HttpHandler<T> implements Callable<T>, Runnable {
             HttpURLConnection urlConnection = (HttpURLConnection) url.openConnection();
             urlConnection.setRequestMethod("GET"); //GET is default
 
-            //read the response
             InputStream inputStream = new BufferedInputStream(urlConnection.getInputStream());
 
             response = (T) convertStreamToString(inputStream);
-
-
 
         } catch (MalformedURLException e) {
             Log.e(TAG, "MalformedURLException: " + e.getMessage());

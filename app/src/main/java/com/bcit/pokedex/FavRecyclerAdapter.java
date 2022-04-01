@@ -1,11 +1,9 @@
 package com.bcit.pokedex;
 
-import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
@@ -13,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.squareup.picasso.Picasso;
 
 
-public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.ViewHolder> {
+public class FavRecyclerAdapter extends RecyclerView.Adapter<FavRecyclerAdapter.ViewHolder> {
 
     private String[] dataName;
     private String[] dataImage;
@@ -23,14 +21,12 @@ public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.Vi
         private final TextView textView;
         private final TextView textViewType;
         private final ImageView imageView;
-        private final LinearLayout linearLayout;
 
         public ViewHolder(View view) {
             super(view);
 
             textView = view.findViewById(R.id.textView_fav_name);
             imageView = view.findViewById(R.id.imageView_fav_layout);
-            linearLayout = view.findViewById(R.id.linearLayout_fav);
             textViewType = view.findViewById(R.id.textView_fav_type);
         }
 
@@ -41,12 +37,10 @@ public class FavRecylerAdapter extends RecyclerView.Adapter<FavRecylerAdapter.Vi
         public ImageView getImageView() {
             return imageView;
         }
-        public LinearLayout getLayoutView() {
-            return linearLayout;
-        }
+
     }
 
-    public FavRecylerAdapter(String[] dataName, String[] dataImage, String[] dataType) {
+    public FavRecyclerAdapter(String[] dataName, String[] dataImage, String[] dataType) {
         this.dataName = dataName;
         this.dataImage = dataImage;
         this.dataType = dataType;

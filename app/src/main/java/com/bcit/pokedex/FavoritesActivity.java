@@ -65,8 +65,8 @@ public class FavoritesActivity extends AppCompatActivity {
                         String[] image = imagePoke.toArray(new String[imagePoke.size()]);
                         String[] type = typePoke.toArray(new String[typePoke.size()]);
                         RecyclerView recyclerView = findViewById(R.id.recylerView_fav);
-                        FavRecylerAdapter favRecylerAdapter = new FavRecylerAdapter(name, image, type);
-                        recyclerView.setAdapter(favRecylerAdapter);
+                        FavRecyclerAdapter favRecyclerAdapter = new FavRecyclerAdapter(name, image, type);
+                        recyclerView.setAdapter(favRecyclerAdapter);
                         recyclerView.setLayoutManager(new LinearLayoutManager(getBaseContext()));
                     }
                 });
