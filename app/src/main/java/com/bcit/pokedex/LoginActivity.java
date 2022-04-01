@@ -43,8 +43,6 @@ public class LoginActivity extends AppCompatActivity {
 
         providers = Arrays.asList(
                 new AuthUI.IdpConfig.EmailBuilder().build()
-//                new AuthUI.IdpConfig.PhoneBuilder().build()
-
         );
         showSignInOptions();
     }

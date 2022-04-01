@@ -18,6 +18,10 @@ public class About extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_about);
 
+        LoadViewPager();
+    }
+    public void LoadViewPager(){
+
         TeamMember[] members = {
                 new TeamMember("Steven", R.drawable.steveavatar, ""),
                 new TeamMember("Madhav", R.drawable.madhavavatar, ""),
@@ -39,7 +43,6 @@ public class About extends AppCompatActivity {
 
         tabLayoutMediator.attach();
     }
-
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu,menu);

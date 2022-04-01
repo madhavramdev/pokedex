@@ -5,8 +5,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 /**
- * A simple pager adapter that represents 5 ExampleFragment objects, in
- * sequence.
+ * A simple pager adapter that represent the developers
  */
 class AboutViewPagerAdapter extends FragmentStateAdapter {
 

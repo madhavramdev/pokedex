@@ -33,7 +33,6 @@ public class PokemonModel {
             e.printStackTrace();
         }
 
-//        System.out.println(jsonString);
         jsonString = jsonString.replace("\"official-artwork\"","\"officialArtwork\"");
         this.pokemon = parseJsonPokemon(jsonString);
     }
@@ -41,7 +40,6 @@ public class PokemonModel {
     public PokemonModel (int constuctor2, String pokemonName) {
         String url = "https://pokeapi.co/api/v2/pokemon-species/" + pokemonName;
         Future<String> request = createHttpRequestForJson(url);
-        //manage this async call
         String jsonString = null;
         try {
             jsonString = request.get();
@@ -52,7 +50,6 @@ public class PokemonModel {
             e.printStackTrace();
         }
 
-//        System.out.println(jsonString);
         this.pokemonDetails = parseJsonForDetails(jsonString);
     }
 
@@ -64,7 +61,6 @@ public class PokemonModel {
 
     Pokemon.Root parseJsonPokemon(String jsonString) {
         if (jsonString != null) {
-//            Log.e("PokemonModel", jsonString);
             Gson gson = new Gson();
             Pokemon.Root base = gson.fromJson(jsonString, Pokemon.Root.class);
             return base;
@@ -77,7 +73,6 @@ public class PokemonModel {
 
     PokemonDetails.Root parseJsonForDetails(String jsonString) {
         if (jsonString != null) {
-//            Log.e("PokemonModel", jsonString);
             Gson gson = new Gson();
             PokemonDetails.Root base = gson.fromJson(jsonString, PokemonDetails.Root.class);
             return base;

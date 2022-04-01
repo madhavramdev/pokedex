@@ -41,6 +41,11 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         ColorDrawable colorDrawable = new ColorDrawable(Color.parseColor("#000000"));
         actionBar.setBackgroundDrawable(colorDrawable);
 
+        updateDetails();
+
+    }
+
+    public void updateDetails(){
         //Get the pokemon that we clicked
         Intent intent = getIntent();
         Bundle bundle = intent.getExtras();
@@ -94,7 +99,6 @@ public class PokemonDetailsActivity extends AppCompatActivity {
         favourites.put("image", pokemon.sprites.front_default);
 
         addFavourites(favourites);
-
     }
 
     public void addFavourites(Map<String, String> favourites) {
